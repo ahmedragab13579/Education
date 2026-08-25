@@ -1,0 +1,43 @@
+## Ignore Visual Studio / .NET build artifacts
+bin/
+obj/
+out/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## Visual Studio & IDE metadata
+.vs/
+.idea/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+*.workspace
+
+## Test & Coverage Results
+TestResults/
+[Cc]overage/
+*.coverage
+*.coveragexml
+
+## Environment & Secret Configs
+appsettings*.secret.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.Local.json
+
+## Uploads & Temporary Directories
+MDs/
+uploads/
+scratch/
+.system_generated/
+
+## OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini

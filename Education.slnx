@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EducationAPI.IntegrationTests/EducationAPI.IntegrationTests.csproj" />
+  <Project Path="EducationAPI/EducationAPI.csproj" />
+</Solution>

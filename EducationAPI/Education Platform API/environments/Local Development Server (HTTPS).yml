@@ -1,0 +1,4 @@
+name: Local Development Server (HTTPS)
+variables:
+  - name: baseUrl
+    value: https://localhost:7123

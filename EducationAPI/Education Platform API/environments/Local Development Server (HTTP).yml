@@ -1,0 +1,4 @@
+name: Local Development Server (HTTP)
+variables:
+  - name: baseUrl
+    value: http://localhost:5123
