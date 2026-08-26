@@ -9,7 +9,7 @@ namespace Domain.Enums
         FORBIDDEN,
         NOT_FOUND,
 
-        // Auth Success
+        // Auth & Profile Success
         REGISTER_SUCCESS,
         LOGIN_SUCCESS,
         REFRESH_TOKEN_SUCCESS,
@@ -18,8 +18,11 @@ namespace Domain.Enums
         PASSWORD_CHANGED_SUCCESS,
         ME_SUCCESS,
         PROFILE_IMAGE_UPDATED,
+        PROFILE_UPDATED,
+        PROFILE_IMAGE_DELETED,
+        ACCOUNT_DELETED,
 
-        // Auth Errors
+        // Auth & Profile Errors
         INVALID_CREDENTIALS,
         EMAIL_ALREADY_REGISTERED,
         INVALID_TOKEN,
@@ -32,6 +35,7 @@ namespace Domain.Enums
         FAILED_TO_CREATE_USER,
         PASSWORD_RESET_FAILED,
         PASSWORD_CHANGE_FAILED,
+        USERNAME_ALREADY_TAKEN,
 
         // Catalog & Courses Success
         COURSE_CREATED,

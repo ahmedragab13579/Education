@@ -99,7 +99,9 @@ builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
 
 // 4. JWT Authentication
 var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>();
-var secretKey = jwtSettings?.Secret ?? "Wi6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj";
+var secretKey = !string.IsNullOrWhiteSpace(jwtSettings?.Secret) 
+    ? jwtSettings.Secret 
+    : "Wi6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj6-f9#Q8Ln_Wj";
 
 builder.Services.AddAuthentication(options =>
 {

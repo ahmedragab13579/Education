@@ -4,6 +4,7 @@ using Application.Auth.Commands.Login;
 using Application.Auth.Commands.RefreshToken;
 using Application.Auth.Commands.RegisterUser;
 using Application.Auth.Commands.ResetPassword;
+using Application.Auth.Queries.GetMe;
 using Application.Auth.Dtos.Response;
 using Application.Auth.Dtos.Responses;
 using Application.Services.Interfaces;
@@ -91,9 +92,9 @@ namespace Controllers
 
         [HttpGet("me")]
         [Authorize]
-        public IActionResult GetMe()
+        public async Task<IActionResult> GetMe()
         {
-            var result = _currentUserService.GetMe();
+            var result = await _mediator.Send(new GetMeQuery());
             return HandleResult(result);
         }
 
