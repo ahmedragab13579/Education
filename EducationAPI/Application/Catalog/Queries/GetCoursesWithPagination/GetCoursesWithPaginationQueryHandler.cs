@@ -58,7 +58,7 @@ namespace Application.Catalog.Queries.GetCoursesWithPagination
                     ImageUrl = c.ImageUrl,
                     Rating = c.Rating,
                     InstructorName = c.InstructorName,
-                    LessonCount = c.Lessons.Count,
+                    LessonCount = c.Lessons.Count(),
                     CreatedAt = c.CreatedAt
                 })
                 .ToListAsync(cancellationToken);
