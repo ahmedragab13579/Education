@@ -34,5 +34,34 @@ examples:
       status: 200
       statusText: OK
       body:
-        type: text
-        data: ""
+        type: json
+        data: |-
+          {
+            "isSuccess": true,
+            "message": "Course retrieved successfully",
+            "data": {
+              "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+              "title": "ASP.NET Core & Angular Course",
+              "description": "Comprehensive course on building modern full-stack web applications",
+              "price": 49.99,
+              "imageUrl": "https://example.com/course.jpg",
+              "rating": 4.8,
+              "instructorName": "John Doe",
+              "category": "Development",
+              "link": "https://example.com/course",
+              "lessonCount": 10,
+              "createdAt": "2026-08-29T00:00:00Z",
+              "lessons": [
+                {
+                  "id": "4fa85f64-5717-4562-b3fc-2c963f66afa7",
+                  "courseId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "title": "Lesson 1: Introduction",
+                  "durationInMinutes": 15,
+                  "isFreePreview": true,
+                  "order": 1,
+                  "videoUrl": null,
+                  "link": "https://example.com/course"
+                }
+              ]
+            }
+          }

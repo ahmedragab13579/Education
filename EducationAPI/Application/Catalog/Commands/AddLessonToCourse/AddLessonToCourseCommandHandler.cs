@@ -37,7 +37,8 @@ namespace Application.Catalog.Commands.AddLessonToCourse
                 request.DurationInMinutes,
                 request.VideoUrl,
                 request.IsFreePreview,
-                request.Order
+                request.Order,
+                request.Link
             );
 
             course.AddLesson(lesson);
@@ -51,7 +52,8 @@ namespace Application.Catalog.Commands.AddLessonToCourse
                 DurationInMinutes = lesson.DurationInMinutes,
                 IsFreePreview = lesson.IsFreePreview,
                 Order = lesson.Order,
-                VideoUrl = lesson.VideoUrl
+                VideoUrl = lesson.VideoUrl,
+                Link = lesson.Link
             };
 
             return Result<LessonDto>.Success(AppMessageCodes.LESSON_ADDED, dto);

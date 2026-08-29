@@ -24,6 +24,12 @@ namespace Infrastructure.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(100);
 
+            builder.Property(c => c.Category)
+                .HasMaxLength(200);
+
+            builder.Property(c => c.Link)
+                .HasMaxLength(1000);
+
             builder.Property(c => c.Price)
                 .HasColumnType("decimal(18,2)");
 
@@ -33,6 +39,7 @@ namespace Infrastructure.Persistence.Configurations
             builder.Property(c => c.ImagePublicId)
                 .HasMaxLength(200);
 
+            builder.HasIndex(c => c.Category);
             builder.HasIndex(c => c.IsActive);
             builder.HasIndex(c => c.Rating);
 

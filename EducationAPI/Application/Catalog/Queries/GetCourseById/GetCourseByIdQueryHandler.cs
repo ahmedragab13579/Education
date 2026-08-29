@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace Application.Catalog.Queries.GetCourseById
 {
-    public class GetCourseByIdQueryHandler : IRequestHandler<GetCourseByIdQuery, Result<CourseDetailDto>>
+    public class GetCourseByIdQueryHandler : IRequestHandler<GetCourseByIdQuery, Result<CourseDto>>
     {
         private readonly AppDbContext _context;
 
@@ -21,7 +21,7 @@ namespace Application.Catalog.Queries.GetCourseById
             _context = context;
         }
 
-        public async Task<Result<CourseDetailDto>> Handle(GetCourseByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Result<CourseDto>> Handle(GetCourseByIdQuery request, CancellationToken cancellationToken)
         {
             var course = await _context.Set<Course>()
                 .AsNoTracking()
@@ -30,7 +30,7 @@ namespace Application.Catalog.Queries.GetCourseById
 
             if (course == null)
             {
-                return Result<CourseDetailDto>.Fail(AppMessageCodes.COURSE_NOT_FOUND, ErrorType.NotFound);
+                return Result<CourseDto>.Fail(AppMessageCodes.COURSE_NOT_FOUND, ErrorType.NotFound);
             }
 
             var lessonDtos = course.Lessons
@@ -43,11 +43,12 @@ namespace Application.Catalog.Queries.GetCourseById
                     DurationInMinutes = l.DurationInMinutes,
                     IsFreePreview = l.IsFreePreview,
                     Order = l.Order,
-                    VideoUrl = null // Masked for public endpoint; served via Feature 5 enrollment check
+                    VideoUrl = null, // Masked for public endpoint; served via Feature 5 enrollment check
+                    Link = l.Link
                 })
                 .ToList();
 
-            var detailDto = new CourseDetailDto
+            var detailDto = new CourseDto
             {
                 Id = course.Id,
                 Title = course.Title,
@@ -56,12 +57,14 @@ namespace Application.Catalog.Queries.GetCourseById
                 ImageUrl = course.ImageUrl,
                 Rating = course.Rating,
                 InstructorName = course.InstructorName,
+                Category = course.Category,
+                Link = course.Link,
                 LessonCount = course.Lessons.Count,
                 CreatedAt = course.CreatedAt,
                 Lessons = lessonDtos.AsReadOnly()
             };
 
-            return Result<CourseDetailDto>.Success(AppMessageCodes.COURSE_RETRIEVED, detailDto);
+            return Result<CourseDto>.Success(AppMessageCodes.COURSE_RETRIEVED, detailDto);
         }
     }
 }

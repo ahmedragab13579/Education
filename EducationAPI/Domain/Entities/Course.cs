@@ -14,6 +14,8 @@ namespace Domain.Entities
         public double Rating { get; private set; }
         public bool IsActive { get; private set; }
         public string InstructorName { get; private set; } = string.Empty;
+        public string Category { get; private set; } = string.Empty;
+        public string Link { get; private set; } = string.Empty;
         public DateTime CreatedAt { get; private set; }
 
         private readonly List<Lesson> _lessons = new();
@@ -21,7 +23,7 @@ namespace Domain.Entities
 
         private Course() { } // For EF Core
 
-        public Course(string title, string description, decimal price, string instructorName, string imageUrl = "", string imagePublicId = "")
+        public Course(string title, string description, decimal price, string instructorName, string category = "", string link = "", string imageUrl = "", string imagePublicId = "")
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Title cannot be empty.", nameof(title));
@@ -40,6 +42,8 @@ namespace Domain.Entities
             Description = description;
             Price = price;
             InstructorName = instructorName;
+            Category = category ?? string.Empty;
+            Link = link ?? string.Empty;
             ImageUrl = imageUrl ?? string.Empty;
             ImagePublicId = imagePublicId ?? string.Empty;
             Rating = 0.0;
@@ -47,7 +51,7 @@ namespace Domain.Entities
             CreatedAt = DateTime.UtcNow;
         }
 
-        public void UpdateDetails(string title, string description, string instructorName)
+        public void UpdateDetails(string title, string description, string instructorName, string category = "", string link = "")
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Title cannot be empty.", nameof(title));
@@ -61,6 +65,8 @@ namespace Domain.Entities
             Title = title;
             Description = description;
             InstructorName = instructorName;
+            Category = category ?? string.Empty;
+            Link = link ?? string.Empty;
         }
 
         public void UpdatePrice(decimal newPrice)

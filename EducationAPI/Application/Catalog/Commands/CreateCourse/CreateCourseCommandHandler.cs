@@ -44,6 +44,8 @@ namespace Application.Catalog.Commands.CreateCourse
                 request.Description,
                 request.Price,
                 request.InstructorName,
+                request.Category,
+                request.Link,
                 imageUrl,
                 imagePublicId
             );
@@ -60,6 +62,8 @@ namespace Application.Catalog.Commands.CreateCourse
                 ImageUrl = course.ImageUrl,
                 Rating = course.Rating,
                 InstructorName = course.InstructorName,
+                Category = course.Category,
+                Link = course.Link,
                 LessonCount = 0,
                 CreatedAt = course.CreatedAt
             };

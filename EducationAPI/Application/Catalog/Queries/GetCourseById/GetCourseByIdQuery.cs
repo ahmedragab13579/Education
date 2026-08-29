@@ -7,5 +7,5 @@ namespace Application.Catalog.Queries.GetCourseById
 {
     public record GetCourseByIdQuery(
         Guid Id
-    ) : IRequest<Result<CourseDetailDto>>;
+    ) : IRequest<Result<CourseDto>>;
 }

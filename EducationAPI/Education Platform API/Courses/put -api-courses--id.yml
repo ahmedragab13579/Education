@@ -27,6 +27,12 @@ http:
       - name: InstructorName
         type: text
         value: ""
+      - name: Category
+        type: text
+        value: ""
+      - name: Link
+        type: text
+        value: ""
       - name: ImageFile
         type: file
         value: []
@@ -61,6 +67,12 @@ examples:
             type: text
             value: ""
           - name: InstructorName
+            type: text
+            value: ""
+          - name: Category
+            type: text
+            value: ""
+          - name: Link
             type: text
             value: ""
           - name: ImageFile

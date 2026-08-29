@@ -151,19 +151,19 @@ builder.Services.AddScoped<IEmailService, EmailService>();
 var app = builder.Build();
 
 //// Seed Roles, Courses, and Users
-//using (var scope = app.Services.CreateScope())
-//{
-//    try
-//    {
-//        await DbInitializer.SeedRolesAsync(scope.ServiceProvider);
-//        await DbInitializer.SeedCoursesAsync(scope.ServiceProvider);
-//        await DbInitializer.SeedUsersAsync(scope.ServiceProvider);
-//    }
-//    catch
-//    {
-//        // Seeding will run during DB migration startup
-//    }
-//}
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        //await DbInitializer.SeedRolesAsync(scope.ServiceProvider);
+        //await DbInitializer.SeedUsersAsync(scope.ServiceProvider);
+        //await DbInitializer.SeedCoursesAsync(scope.ServiceProvider);
+    }
+    catch
+    {
+        // Seeding will run during DB migration startup
+    }
+}
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 

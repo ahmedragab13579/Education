@@ -34,7 +34,7 @@ namespace Application.Catalog.Commands.UpdateCourse
                 return Result<CourseDto>.Fail(AppMessageCodes.COURSE_NOT_FOUND, ErrorType.NotFound);
             }
 
-            course.UpdateDetails(request.Title, request.Description, request.InstructorName);
+            course.UpdateDetails(request.Title, request.Description, request.InstructorName, request.Category, request.Link);
             course.UpdatePrice(request.Price);
 
             if (request.ImageFile != null && request.ImageFile.Length > 0)
@@ -69,6 +69,8 @@ namespace Application.Catalog.Commands.UpdateCourse
                 ImageUrl = course.ImageUrl,
                 Rating = course.Rating,
                 InstructorName = course.InstructorName,
+                Category = course.Category,
+                Link = course.Link,
                 LessonCount = course.Lessons.Count,
                 CreatedAt = course.CreatedAt
             };

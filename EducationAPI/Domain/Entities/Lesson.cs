@@ -9,6 +9,7 @@ namespace Domain.Entities
         public string Title { get; private set; } = string.Empty;
         public int DurationInMinutes { get; private set; }
         public string VideoUrl { get; private set; } = string.Empty;
+        public string Link { get; private set; } = string.Empty;
         public int Order { get; private set; }
         public bool IsFreePreview { get; private set; }
 
@@ -16,7 +17,7 @@ namespace Domain.Entities
 
         private Lesson() { } // For EF Core
 
-        public Lesson(Guid courseId, string title, int durationInMinutes, string videoUrl, bool isFreePreview = false, int order = 1)
+        public Lesson(Guid courseId, string title, int durationInMinutes, string videoUrl, bool isFreePreview = false, int order = 1, string link = "")
         {
             if (courseId == Guid.Empty)
                 throw new ArgumentException("CourseId cannot be empty.", nameof(courseId));
@@ -32,11 +33,12 @@ namespace Domain.Entities
             Title = title;
             DurationInMinutes = durationInMinutes;
             VideoUrl = videoUrl ?? string.Empty;
+            Link = link ?? string.Empty;
             IsFreePreview = isFreePreview;
             Order = order;
         }
 
-        public void Update(string title, int durationInMinutes, string videoUrl, bool isFreePreview, int order)
+        public void Update(string title, int durationInMinutes, string videoUrl, bool isFreePreview, int order, string link = "")
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Title cannot be empty.", nameof(title));
@@ -47,6 +49,7 @@ namespace Domain.Entities
             Title = title;
             DurationInMinutes = durationInMinutes;
             VideoUrl = videoUrl ?? string.Empty;
+            Link = link ?? string.Empty;
             IsFreePreview = isFreePreview;
             Order = order;
         }

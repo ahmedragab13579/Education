@@ -11,5 +11,6 @@ namespace Application.Catalog.Dtos.Responses
         public bool IsFreePreview { get; set; }
         public int Order { get; set; }
         public string? VideoUrl { get; set; }
+        public string? Link { get; set; }
     }
 }

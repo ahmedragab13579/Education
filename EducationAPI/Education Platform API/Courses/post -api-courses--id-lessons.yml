@@ -19,6 +19,7 @@ http:
         "title": "",
         "durationInMinutes": 0,
         "videoUrl": "",
+        "link": "",
         "isFreePreview": false,
         "order": 0
       }
@@ -47,6 +48,7 @@ examples:
             "title": "",
             "durationInMinutes": 0,
             "videoUrl": "",
+            "link": "",
             "isFreePreview": false,
             "order": 0
           }

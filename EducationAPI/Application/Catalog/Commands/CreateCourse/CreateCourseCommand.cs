@@ -10,6 +10,8 @@ namespace Application.Catalog.Commands.CreateCourse
         string Description,
         decimal Price,
         string InstructorName,
+        string Category = "",
+        string Link = "",
         IFormFile? ImageFile = null
     ) : IRequest<Result<CourseDto>>;
 }

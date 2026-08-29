@@ -10,6 +10,7 @@ namespace Application.Catalog.Commands.AddLessonToCourse
         string Title,
         int DurationInMinutes,
         string VideoUrl,
+        string Link = "",
         bool IsFreePreview = false,
         int Order = 1
     ) : IRequest<Result<LessonDto>>;

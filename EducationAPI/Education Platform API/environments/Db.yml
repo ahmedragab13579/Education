@@ -1,0 +1,5 @@
+name: Db
+variables:
+  - name: baseUrl
+    value: http://education-plat.runasp.net
+    description: ""

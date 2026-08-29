@@ -4,6 +4,7 @@ using Application.Catalog.Commands.DeactivateCourse;
 using Application.Catalog.Commands.UpdateCourse;
 using Application.Catalog.Dtos.Requests;
 using Application.Catalog.Queries.GetCourseById;
+using Application.Catalog.Queries.GetCourseCategories;
 using Application.Catalog.Queries.GetCoursesWithPagination;
 using Application.Catalog.Queries.GetTopRatedCourses;
 using Application.Services;
@@ -46,6 +47,15 @@ namespace Controllers
             return HandleResult(result);
         }
 
+        [HttpGet("categories")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetCourseCategories()
+        {
+            var query = new GetCourseCategoriesQuery();
+            var result = await _mediator.Send(query);
+            return HandleResult(result);
+        }
+
         [HttpGet("top-rated")]
         [AllowAnonymous]
         public async Task<IActionResult> GetTopRatedCourses([FromQuery] int count = 5)
@@ -73,6 +83,8 @@ namespace Controllers
                 request.Description,
                 request.Price,
                 request.InstructorName,
+                request.Category,
+                request.Link,
                 request.ImageFile
             );
 
@@ -90,6 +102,8 @@ namespace Controllers
                 request.Description,
                 request.Price,
                 request.InstructorName,
+                request.Category,
+                request.Link,
                 request.ImageFile
             );
 
@@ -115,6 +129,7 @@ namespace Controllers
                 request.Title,
                 request.DurationInMinutes,
                 request.VideoUrl,
+                request.Link,
                 request.IsFreePreview,
                 request.Order
             );

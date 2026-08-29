@@ -7,6 +7,8 @@ namespace Application.Catalog.Dtos.Requests
         string Description,
         decimal Price,
         string InstructorName,
+        string Category = "",
+        string Link = "",
         IFormFile? ImageFile = null
     );
 
@@ -15,6 +17,8 @@ namespace Application.Catalog.Dtos.Requests
         string Description,
         decimal Price,
         string InstructorName,
+        string Category = "",
+        string Link = "",
         IFormFile? ImageFile = null
     );
 
@@ -22,6 +26,7 @@ namespace Application.Catalog.Dtos.Requests
         string Title,
         int DurationInMinutes,
         string VideoUrl,
+        string Link = "",
         bool IsFreePreview = false,
         int Order = 1
     );

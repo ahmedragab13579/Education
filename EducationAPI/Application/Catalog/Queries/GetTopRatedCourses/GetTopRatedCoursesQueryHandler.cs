@@ -40,8 +40,24 @@ namespace Application.Catalog.Queries.GetTopRatedCourses
                     ImageUrl = c.ImageUrl,
                     Rating = c.Rating,
                     InstructorName = c.InstructorName,
+                    Category = c.Category,
+                    Link = c.Link,
                     LessonCount = c.Lessons.Count,
-                    CreatedAt = c.CreatedAt
+                    CreatedAt = c.CreatedAt,
+                    Lessons = c.Lessons
+                        .OrderBy(l => l.Order)
+                        .Select(l => new LessonDto
+                        {
+                            Id = l.Id,
+                            CourseId = l.CourseId,
+                            Title = l.Title,
+                            DurationInMinutes = l.DurationInMinutes,
+                            IsFreePreview = l.IsFreePreview,
+                            Order = l.Order,
+                            VideoUrl = null,
+                            Link = l.Link
+                        })
+                        .ToList()
                 })
                 .ToListAsync(cancellationToken);
 

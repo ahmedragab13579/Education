@@ -20,6 +20,9 @@ namespace Infrastructure.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(500);
 
+            builder.Property(l => l.Link)
+                .HasMaxLength(1000);
+
             builder.HasIndex(l => new { l.CourseId, l.Order });
         }
     }
